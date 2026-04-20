@@ -1,5 +1,6 @@
+import math
 import tkinter as tk
-from PIL import Image, ImageTk
+from PIL import Image, ImageFilter, ImageTk
 
 
 class SlideshowWindow(tk.Toplevel):
@@ -35,7 +36,11 @@ class SlideshowWindow(tk.Toplevel):
         pil_img: Image.Image | None = entry.get("pil_image")
         if pil_img:
             img = pil_img.copy()
-            img.thumbnail((sw, sh), Image.LANCZOS)
+            iw, ih = img.size
+            scale = min(sw / iw, sh / ih)
+            img = img.resize((max(1, int(iw * scale)), max(1, int(ih * scale))), Image.LANCZOS)
+            if scale >= 2:
+                img = img.filter(ImageFilter.GaussianBlur(radius=math.log2(scale) * 0.5))
             self._tk_img = ImageTk.PhotoImage(img)
             self._canvas.create_image(sw // 2, sh // 2, anchor="center", image=self._tk_img)
         else:

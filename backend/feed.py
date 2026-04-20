@@ -1,4 +1,5 @@
 import feedparser
+from urllib.parse import quote_plus
 
 _RSS_URL = "https://backend.deviantart.com/rss.xml"
 
@@ -6,8 +7,9 @@ _RSS_URL = "https://backend.deviantart.com/rss.xml"
 def fetch_image_data(keyword: str, num_images: int) -> list[dict]:
     results: list[dict] = []
     offset = 0
+    q = quote_plus(keyword)
     while len(results) < num_images:
-        url = f"{_RSS_URL}?type=deviation&q={keyword}&offset={offset}&limit=60"
+        url = f"{_RSS_URL}?type=deviation&q={q}&offset={offset}&limit=60"
         feed = feedparser.parse(url)
         if not feed.entries:
             break

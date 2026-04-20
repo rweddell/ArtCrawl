@@ -77,7 +77,7 @@ class App:
             self._screen.set_loading(False)
             return
         self._screen.set_status(f"Loaded {len(valid)} images.", "green")
-        self._root.withdraw()
+        self._root.iconify()
         SlideshowWindow(
             self._root, valid,
             self._config["interval_seconds"] * 1000,
